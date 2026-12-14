@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de",
-      "source": {
-        "revision": "441994529edf732acd84b654e2fa06a49aa9791b",
-        "path": "README.md",
-        "sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5",
-        "authors": [
-          "Darius Dramburg"
-        ],
-        "locator": "§6, Remark 6.3(2), printed p. 10 (PDF p. 10).",
-        "prior_credit": "Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2."
-      },
       "reading": {
         "en": {
           "statement": "Let $k$ be a field and let $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ and $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ be unital associative $k$-algebras with semiconnected standard gradings. If $A$ and $B$ are isomorphic as $k$-algebras, must there exist a $k$-algebra isomorphism $\\phi\\colon A\\to B$ such that $\\phi(A_i)=B_i$ for every $i\\in\\mathbb{Z}$?",
@@ -35,7 +23,43 @@
           "title": "Dramburg 备注 6.3(2) 中去掉局部有限性的分次同构问题",
           "value": "本题检验当齐次分量可为无限维时，底层代数能否仍在分次同构意义下确定其半连通标准分次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "负次分量均为零。零次环须半单，仍可在 k 上无限维。一次分量为零时，标准分次要求整个代数集中于零次。给定的底层同构可以不保次数。",
+        "correspondence": {
+          "conclusion": "存在单一 k 代数同构，将 A 的每个整数次数分量恰好映到 B 的同次数分量。",
+          "correspondence": "将原文的固定任意域与两个分次代数显式全称量化。两个 GradedAlgebra 实例编码内部直和。先用 Nonempty 表达底层同构存在，再用一个存在量化的 AlgEquiv 和逐次像等式表达分次同构。",
+          "definitions": "半连通性要求负次分量为零且零次环半单。标准分次要求零次与一次分量共同生成代数。分次同构是将每个齐次分量满射到同次数分量的 k 代数同构。",
+          "hypotheses": "任意同域的两个含幺结合整数分次代数，分别满足半连通和标准性，并存在底层 k 代数同构。局部有限性在备注所讨论的扩展中撤去。",
+          "reviewer": "site-review-sZtxy-qnOG9352Wl1dMivXAtDzc1Ro1zmGJxMX39Lf0",
+          "scope": "以固定的论文第一版、录入原稿、登记及冻结快照核对题面、量词与归功。审核是 Lean 静态语义核对。开放状态按论文第一版记录。",
+          "source_statement": "Darius Dramburg 的 Isomorphisms of graded semiconnected algebras，arXiv:2609.03288v1（2026），DOI 10.48550/arXiv.2609.03288。§6 Remark 6.3(2) 的印刷页和 PDF 页均为第 10 页。§1 Definition 1.1 与 Theorem 1.2 均在印刷页及 PDF 第 1 页。README 第 5 行把备注中的开放扩展写成直接提问，第 9 行定位原文，第 13 行展开条件。 https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=1"
+        },
+        "dependencies": "冻结目标导入 Mathlib.RingTheory.GradedAlgebra.Basic 和 Mathlib.RingTheory.SimpleModule.Basic。陈述依赖内部直和分次、零次环的半单性及代数生成与同构。论文定理 1.2 提供局部有限的特例。",
+        "domains": "任意域上的两个含幺结合 k 代数，允许非交换。分次按整数索引。局部有限和具有无限维齐次分量的代数都在量词范围内。Lean 对域及两个载体使用三个独立的宇宙参数。",
+        "evidence": {
+          "audit_sha256": "8e64b15db058b0931a38b32677970d7f4c7a39b12e836d51a6446a1666b58d21",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e354e95daa93e61a52520257cb8623796da4596d989e643d12e9426a80d670f"
+        },
+        "nonvacuity": "同取通常分次的 k[x] 时恒等映射是见证。对无限维 k 向量空间 V，k⊕V 按零次 k、一次 V 且 V²=0 分次，也满足假设并给出含无限维齐次分量的恒等同构例。",
+        "preparer": "site-publication-441994529edf732acd84b654e2fa06a49aa9791b",
+        "reviewer": "site-review-sZtxy-qnOG9352Wl1dMivXAtDzc1Ro1zmGJxMX39Lf0",
+        "source_sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5",
+        "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de"
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§6, Remark 6.3(2), printed p. 10 (PDF p. 10).",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2.",
+        "revision": "441994529edf732acd84b654e2fa06a49aa9791b",
+        "sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5"
+      },
+      "state": "ready",
+      "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de"
     }
   }
 }
