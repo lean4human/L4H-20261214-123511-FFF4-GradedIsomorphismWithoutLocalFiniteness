@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许两边拥有相同的底层代数。整数指标涵盖负次和零次，元素的有限支撑与各分量的维数独立。",
+      "clause": "field-algebras-and-gradings",
+      "conclusion": "由一对具备这些结构的数据得到题面中的两个整数分次 k-代数。反方向以原题各齐次分量作为子模，对应其内部直和分解。",
+      "definitions": "Ring 提供结合、分配与乘法单位，Algebra k 提供保单位的中心标量作用。GradedAlgebra 以 gA 和 gB 给出相容的内部直和分解。乘积次数相加，单位在零次，每个元素具有唯一的有限支撑齐次分解。",
+      "dependencies": "使用 Field、Ring、Algebra、Submodule、GradedAlgebra 和内部直和。",
+      "hypotheses": "Field k 的同一 k 用于两边的代数结构和子模族。Ring A 与 Ring B 允许非交换情形。",
+      "nonvacuity": "普通次数分次的 k[x] 和中心变量 x 的矩阵多项式代数 M₂(k)[x] 分别提供交换与非交换实例。",
+      "quantifiers": "对一个共同的 k 以及 A、B 和两套 k-子模族作全称量化。u、v、w 独立指定类型宇宙。域固定后可以任取满足条件的一对代数及其分次。",
+      "scope_and_credit": "摘录来自 README 第 5 行，片段来自 Target 第 11–14 行。共同系数域及整数分次的约定见论文第 1 页，含幺结论见第 9 页定理 1.2 的证明。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=9",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "i 等于零时不受负性条件约束。负次零分量的集合像在任何代数同构下都是目标零分量。",
+      "clause": "nonnegative-degrees",
+      "conclusion": "两条蕴涵前件准确写出 Definition 1.1 中半连通性的非负分次要求。",
+      "definitions": "子模等于 ⊥ 等价于其唯一元素为加法零。∀ i < 0 同时绑定次数和负性条件。",
+      "dependencies": "使用 ℤ 的严格次序、Submodule 的底元和 GradedAlgebra 的乘法相容性。",
+      "hypotheses": "在两边各施加一个负次为零的前提。对由度零和度一生成的代数，所有非负分量的直和是包含生成元的子代数，从而占满整个代数，也导出负次分量为零。",
+      "nonvacuity": "k[x] 的通常次数分次在所有负整数次数取零。",
+      "quantifiers": "分别对 A 和 B 的每个负整数次数 i 要求零分量。次数由 gA 和 gB 的类型确定为整数。",
+      "scope_and_credit": "摘录来自 README 第 13 行，片段来自 Target 第 15–16 行。论文定义 1.1(1) 给出非负性，备注 2.1 指出标准性蕴涵非负。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "度零可以取 k、M₂(k) 或域扩张 k(t)。最后一例是半单环，在基域 k 上无限维。",
+      "clause": "semisimple-degree-zero",
+      "conclusion": "该对前件对应 Definition 1.1(1) 所称的两个半单零次环。",
+      "definitions": "次数零分量包含单位，且乘法把两个零次元素乘成零次元素，因此是带诱导结构的子环。IsSemisimpleRing 就该环自身的正则模陈述半单性。",
+      "dependencies": "零次环结构来自分次，半单性由 Mathlib 的 IsSemisimpleRing 表达。",
+      "hypotheses": "两边都要求零次环半单。该性质本身允许零次环为超出基域的域或矩阵代数。",
+      "nonvacuity": "用通常次数分次的 k(t)[x] 取零次环 k(t)，一次生成整个多项式部分，满足同一套半连通标准条件。",
+      "quantifiers": "分别要求 gA 0 和 gB 0 所带的环结构满足 IsSemisimpleRing。",
+      "scope_and_credit": "摘录来自 README 第 13 行，片段来自 Target 第 17–18 行。论文第 1 页定义半连通，第 3 页命题 3.3 使用 Artin–Wedderburn 描述零次半单环。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若一次分量为零，等式强制整个代数集中于零次。次数为二的单个变量无法由该分次的零次和一次分量生成。",
+      "clause": "standard-generation",
+      "conclusion": "两个 adjoin 等式分别等价于 Definition 1.1(2) 的标准分次条件。",
+      "definitions": "Algebra.adjoin k S 是包含 S 的最小 k-子代数。等于 ⊤ 表示底层载集是整个代数。",
+      "dependencies": "使用 Algebra.adjoin、两个子模的载集、集合并以及顶子代数。冻结稿显式导入 Mathlib.RingTheory.Adjoin.Basic。",
+      "hypotheses": "A 使用自身的零次和一次分量，B 也使用自身的零次和一次分量。生成条件允许整个一次分量作为生成集合。",
+      "nonvacuity": "通常次数分次的多项式代数由常数和一次变量生成。对于无限变量的多项式代数，一次分量可以有无限多个线性无关的变量。",
+      "quantifiers": "对已选的两种分次分别要求零次与一次子模的载集之并生成对应的整个 k-代数。",
+      "scope_and_credit": "摘录来自 README 第 13 行，片段来自 Target 第 19–20 行。对应定义 1.1(2)。备注 6.3(1) 用变量定为二次展示撤去标准性的范围。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两边都局部有限时落入定理 1.2。只要其他前件成立，允许一边或两边拥有无限维分量，也允许零次无限维。",
+      "clause": "local-finiteness-omitted",
+      "conclusion": "局部有限和非局部有限的分次均落在外层普遍量词内。论文证明依赖有限维同维时单射或满射成为双射。无限维同维时，无穷可数基上的右移是单射且缺少首基向量，左移是满射且具有非零核。",
+      "definitions": "Definition 1.1(3) 将每个分次的局部有限定义为其每个整数次分量均在 k 上有限维。对两套分次施加局部有限时，两边各自满足这项条件。内部分次对单个元素的有限支撑约束可以和无限维齐次分量同时成立。",
+      "dependencies": "依赖论文定义 1.1(3) 和备注 6.3(2)，以及有有限支撑的内部直和语义。",
+      "hypotheses": "第 15–21 行依次给出非负性、半单性、标准性和底层同构存在性。维数条件在备注 6.3(2) 中撤去。",
+      "nonvacuity": "在 k(t)[x] 中每个非负次分量是一个 k(t) 的 k-线性副本，具有无限维。对这套分次取两份副本，底层同构由恒等映射给出。",
+      "quantifiers": "先取任意分次，再施加 Target 第 15–21 行列出的全部前件。第 11–14 行的结构量词和第 15–21 行的前件共同允许任意齐次维数。",
+      "scope_and_credit": "摘录来自 README 第 13 行，片段覆盖 Target 第 15–21 行的全组蕴涵前件。第 1 页定理给出局部有限的已证结论，第 10 页备注记载作者研究撤去该条件时遇到的障碍。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 A 和 B 是同一底层代数时，可以用恒等同构建立此前件，原命题仍要比较实际选取的两种分次。",
+      "clause": "underlying-algebra-isomorphism",
+      "conclusion": "底层同构只须存在。结论可以另取一个适合所选分次的同构。",
+      "definitions": "A ≃ₐ[k] B 是保持单位、加法、乘法及 k-代数结构的双射。选择 Nonempty 将同构存在性表述为命题。",
+      "dependencies": "使用 Nonempty 和 Mathlib 的 AlgEquiv。",
+      "hypotheses": "第 21 行以底层同构存在性为蕴涵的最后一项前件。",
+      "nonvacuity": "对通常次数分次的 k[x]，平移 x ↦ x+1 也是底层代数自同构，即使它把一次齐次的 x 送到含零次项的多项式。",
+      "quantifiers": "给定两套满足前述条件的分次，Nonempty 表示存在某个底层 k-代数同构。",
+      "scope_and_credit": "摘录来自 README 第 5 行，片段来自 Target 第 21 行。对应定理 1.2 和备注 6.3(2) 保留的底层代数同构前提。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=10",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在负次像等式自动成立。零次的限制是两个零次环的 k-代数同构。其余各次也须满映，即使分量无限维。",
+      "clause": "degree-preserving-isomorphism",
+      "conclusion": "集合像等式使 φ 和其逆都逐次保持分次，等价于论文所称的分次 k-代数同构。给定任一真正的分次代数同构，其底层 AlgEquiv 和逐次满映直接给出该存在量词的见证。",
+      "definitions": "Set.image 把整个 gA i 的载集送入 B 并取像。像等于 gB i 的载集，表示每个源齐次元素被送到同次目标分量，且每个该次目标元素都有一个同次原像。",
+      "dependencies": "使用 AlgEquiv 的双射性、Set.image、子模载集及整数次数上的全称量化。",
+      "hypotheses": "结论的 φ 已由 AlgEquiv 保证是同一系数域上的底层代数同构。",
+      "nonvacuity": "对于两份同分次的 k[x]，恒等同构满足所有像等式，包括任意正次及所有负次。",
+      "quantifiers": "第 22 行的 ∃ φ 在 ∀ i : ℤ 之前，因而同一个 φ 要同时适用于每一个整数次数。",
+      "scope_and_credit": "摘录来自 README 第 5 行，片段来自 Target 第 22 行。第 9 页定理 1.2 的证明明确写出 Ψ(Aᵢ)=Bᵢ 并说明它是含幺 k-代数同构。https://arxiv.org/pdf/2609.03288v1#page=9 https://arxiv.org/pdf/2609.03288v1#page=10",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1a37d063bf5fde6d9f919476bfcf3bdb7eeeb80c7eff361f6e63f31034b1acf7",
+  "repository": "lean4human/L4H-20261214-123511-FFF4-GradedIsomorphismWithoutLocalFiniteness",
+  "reviewer_operation": "site-review-Xisy7jz_i3ZVCmyvR-g7qan_LRJp76p_RyOJpVjM9UU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号为 L4H-20261214-123511-FFF4-GradedIsomorphismWithoutLocalFiniteness。review-context.json 与 review-envelope.json 的 body 一致，冻结审核修订为 4，源提交为 3383399599c44b34231949e940f5a22674edc767。README 第 1、5、9、13、21、27 行的英文标题、英文题面、来源、假设、归功及中文题面逐字对应登记内容和发布原稿。登记 references、targetRegistration 与双语 translations 均和原稿一致。README SHA-256 为 62d21a1ee51099f893b7e93d64e014920384700c22b179811c32057ce6e66a19。冻结 Target 的 UTF-8 字节含末尾换行，与登记 leanStatement 一致，SHA-256 为 65f86defd344969e59f343602e00694920a781e4be0ad1182f50552a3af274ee。原始实施件 Target.lean 与 publication-request.json 解码后的 leanStatement 一致。冻结 Target 相对于原始实施件只在首行添加 import Mathlib.RingTheory.Adjoin.Basic，命题定义逐字一致。https://github.com/lean4human/L4H-20261214-123511-FFF4-GradedIsomorphismWithoutLocalFiniteness/blob/3383399599c44b34231949e940f5a22674edc767/README.md https://github.com/lean4human/L4H-20261214-123511-FFF4-GradedIsomorphismWithoutLocalFiniteness/blob/3383399599c44b34231949e940f5a22674edc767/lean/targets/proposition/Target.lean\n\n固定 PDF 的 SHA-256 为 f1dff9a9f6decb301ce097bd319c2085f553e5e92f7dddafff63e772db41816e，与档案 identity.json 一致。PDF 的版式文本重新提取后与所附 paper.txt 逐字节一致。将第 10 页行末断词、排版空白及下标恢复为连续引文后，与所附 source-quote.txt 一致。备注 6.3(2) 原文为“If we drop the assumption that A• and B• are locally finite, every step of the proof of Theorem 1.2 fails. We used in each step that our constructed morphism Aₙ → Bₙ is surjective (except for n = 0, where we got injectivity), and then compared dimensions to conclude that it needs to be bijective. While the arguments still show equality of cardinals dim(Aₙ) = dim(Bₙ) (assuming an isomorphism in lower degrees and using the axiom of choice), this does not imply that ψₙ needs to be bijective. However, we are not aware of a counterexample in this case either.” https://arxiv.org/pdf/2609.03288v1#page=10\n\n备注开头逐项讨论放宽定理 1.2 的条件。第 1 页定理原文为“Let A• and B• be semiconnected standard graded locally finite algebras. If A ≃ B as ungraded algebras, then A• ≃ B• as graded algebras.” 备注 6.3(2) 撤去两边的局部有限性，因而保留定义 1.1(1)–(2) 的半连通与标准性、共同系数域上的底层同构前件以及逐次同构结论。冻结题面的问句是这一放宽的完整展开。第 9 页的定理证明明确使用 Ψ(Aᵢ)=Bᵢ。标准性只要求生成，有限生成措辞出现在摘要的描述中，正文的定义与定理以度零和度一分量生成作为精确依据。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=9 https://arxiv.org/pdf/2609.03288v1#page=10\n\n第 10 页备注 6.3(1) 的次数伸缩例子撤去标准性，Example 6.4 撤去半连通性，Question 6.5 保留局部有限和标准性并询问有限维截断的 Gabriel 箭图。第 11 页 Example 6.7 同时撤去半连通和局部有限性，Question 6.6 保留局部有限并询问共同的双分次，Question 6.8 询问复仿射簇作用像的共轭。第 9 页 Question 6.1 的对象是标量余维给定的双边理想及其规范商映射，目标的对象是两套半连通标准分次和一个逐次同构。各处的前件与结论界定了本题的来源边界。https://arxiv.org/pdf/2609.03288v1#page=9 https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=11\n\n论文第 1 页署名为 Darius Dramburg。README 第 17、21 行、登记 targetRegistration.authors 和 priorCredit、open-as-of 引文的 origin.proposers 都将备注 6.3(2) 的放宽及定理 1.2 的局部有限结果归于 Dramburg。论文首页的 arXiv 版本标记为 2026 年 9 月 3 日，登记开放日期采用该版本。备注末句只报告作者在该版未见反例。论文第 1–2 页与文献 [1]、[4] 分别把连通情形归于 Jason Bell 和 James Zhang，把带齐次关系的分次道路代数推广归于 Jason Gaddis。第 11 页致谢把 Example 6.7 的讲解归于 Isac Hedén，该例的假设范围见上段。https://arxiv.org/pdf/2609.03288v1#page=1 https://arxiv.org/pdf/2609.03288v1#page=2 https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=11 https://arxiv.org/pdf/2609.03288v1#page=12\n\n实际受理结构依据本地 Daugherty 猜想 6.2 的 request.json、response.json、disclosure.json 和 after.json。回执 584b9468-b65f-4571-904e-86c129e48f58 记录管理审核接口 HTTP 200、outcome 为 accepted，随后读取的状态为 submitted。按排序键紧凑 JSON 重算，受理请求摘要 315e6207c6f9007c65900b42a7ed421fe0b8058528718f75389f63854738e383 对应 revision、sourceRevision、targetDigest、proposal 和 audit；agentDisclosure 对应独立的回执登记。证据沿用同一结构。reading 下 en 和 zh 各仅有 motivation、credit、contribution 三项纯文本。proposal 的每个 excerpt 和 lean_fragment 分别从冻结 README 和冻结 Target 取连续原文，通过 UTF-8 字节匹配。audit 以相同顺序逐条对应 id。本题的结论为静态文源审核。",
+  "source_digest": "62d21a1ee51099f893b7e93d64e014920384700c22b179811c32057ce6e66a19",
+  "target_id": "proposition"
+}
