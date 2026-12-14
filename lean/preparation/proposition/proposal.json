@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $k$ be a field and let $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ and $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ be unital associative $k$-algebras with semiconnected standard gradings.",
+      "id": "graded-algebra-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (k : Type u) (A : Type v) (B : Type w)\n    [Field k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]\n    (gA : ℤ → Submodule k A) (gB : ℤ → Submodule k B)\n    [GradedAlgebra gA] [GradedAlgebra gB],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Semiconnectedness means that $A_i=B_i=0$ for every $i<0$",
+      "id": "negative-components",
+      "lean_fragment": "    (∀ i < 0, gA i = ⊥) →\n    (∀ i < 0, gB i = ⊥) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$A_0$ and $B_0$ are semisimple rings.",
+      "id": "semisimple-degree-zero",
+      "lean_fragment": "    IsSemisimpleRing (gA 0) →\n    IsSemisimpleRing (gB 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Standardness means that $A$ is generated as a $k$-algebra by $A_0\\cup A_1$ and $B$ by $B_0\\cup B_1$.",
+      "id": "standard-generation",
+      "lean_fragment": "    Algebra.adjoin k ((gA 0 : Set A) ∪ (gA 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((gB 0 : Set B) ∪ (gB 1 : Set B)) = ⊤ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Homogeneous components of nonnegative degree may be infinite dimensional over $k$.",
+      "id": "no-local-finiteness",
+      "lean_fragment": "/-- Dramburg's Remark 6.3(2), extending Theorem 1.2 beyond locally finite gradings. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type u) (A : Type v) (B : Type w)\n    [Field k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]\n    (gA : ℤ → Submodule k A) (gB : ℤ → Submodule k B)\n    [GradedAlgebra gA] [GradedAlgebra gB],\n    (∀ i < 0, gA i = ⊥) →\n    (∀ i < 0, gB i = ⊥) →\n    IsSemisimpleRing (gA 0) →\n    IsSemisimpleRing (gB 0) →\n    Algebra.adjoin k ((gA 0 : Set A) ∪ (gA 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((gB 0 : Set B) ∪ (gB 1 : Set B)) = ⊤ →\n    Nonempty (A ≃ₐ[k] B) →\n    ∃ φ : A ≃ₐ[k] B, ∀ i : ℤ, Set.image (fun a : A => φ a) (gA i : Set A) = (gB i : Set B)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $A$ and $B$ are isomorphic as $k$-algebras,",
+      "id": "underlying-algebra-isomorphism",
+      "lean_fragment": "    Nonempty (A ≃ₐ[k] B) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must there exist a $k$-algebra isomorphism $\\phi\\colon A\\to B$ such that $\\phi(A_i)=B_i$ for every $i\\in\\mathbb{Z}$?",
+      "id": "graded-algebra-isomorphism",
+      "lean_fragment": "    ∃ φ : A ≃ₐ[k] B, ∀ i : ℤ, Set.image (fun a : A => φ a) (gA i : Set A) = (gB i : Set B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-441994529edf732acd84b654e2fa06a49aa9791b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the extension as a closed proposition over arbitrary fields and pairs of semiconnected standard integer graded algebras. It requires one algebra isomorphism that maps each homogeneous component onto the component of the same degree.",
+      "credit": "Darius Dramburg raised the extension in Remark 6.3(2) and proved the locally finite case in Theorem 1.2. The paper identifies earlier results of Jason Bell and James Zhang for connected gradings and of Jason Gaddis for graded path algebras with homogeneous relations.",
+      "motivation": "Dramburg proved that an isomorphism of the underlying algebras guarantees a graded isomorphism when both gradings are semiconnected, standard, and locally finite. The question asks whether the same conclusion holds when homogeneous components may have infinite dimension. In the proof, equality of finite dimensions turns certain injective or surjective maps into isomorphisms. Equality of infinite dimensions cannot play that role.",
+      "statement": "Let $k$ be a field and let $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ and $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ be unital associative $k$-algebras with semiconnected standard gradings. If $A$ and $B$ are isomorphic as $k$-algebras, must there exist a $k$-algebra isomorphism $\\phi\\colon A\\to B$ such that $\\phi(A_i)=B_i$ for every $i\\in\\mathbb{Z}$?",
+      "title": "Dramburg’s Remark 6.3(2) on graded isomorphisms without local finiteness"
+    },
+    "zh": {
+      "contribution": "Lean 目标把这个扩展写为闭合命题，量化任意域及其上的两个半连通标准整数分次代数。结论要求存在一个代数同构，将每个齐次分量满射到同次数的齐次分量。",
+      "credit": "Darius Dramburg 在备注 6.3 第 2 项提出这一扩展，并在定理 1.2 证明局部有限情形。论文援引了 Jason Bell 和 James Zhang 关于连通分次的先前结果，以及 Jason Gaddis 关于带齐次关系的分次路径代数的先前结果。",
+      "motivation": "Dramburg 证明了在半连通、标准且局部有限的分次下，底层代数同构蕴含分次同构。本题追问齐次分量可以无限维时同一结论是否成立。原证明利用有限维数相等，把若干单射或满射提升为同构。无限维数相等时，这一步失效。",
+      "statement": "设 $k$ 为域，$A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ 和 $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ 是带有半连通标准分次的含幺结合 $k$-代数。若 $A$ 和 $B$ 的底层 $k$-代数同构，是否必存在一个 $k$-代数同构 $\\phi\\colon A\\to B$，使每个 $i\\in\\mathbb{Z}$ 都满足 $\\phi(A_i)=B_i$？",
+      "title": "Dramburg 备注 6.3(2) 中去掉局部有限性的分次同构问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-123511-FFF4-GradedIsomorphismWithoutLocalFiniteness",
+  "review_scope": {
+    "boundary_cases": "负次分量均为零。零次环须半单，仍可在 k 上无限维。一次分量为零时，标准分次要求整个代数集中于零次。给定的底层同构可以不保次数。",
+    "correspondence": {
+      "conclusion": "存在单一 k 代数同构，将 A 的每个整数次数分量恰好映到 B 的同次数分量。",
+      "correspondence": "将原文的固定任意域与两个分次代数显式全称量化。两个 GradedAlgebra 实例编码内部直和。先用 Nonempty 表达底层同构存在，再用一个存在量化的 AlgEquiv 和逐次像等式表达分次同构。",
+      "definitions": "半连通性要求负次分量为零且零次环半单。标准分次要求零次与一次分量共同生成代数。分次同构是将每个齐次分量满射到同次数分量的 k 代数同构。",
+      "hypotheses": "任意同域的两个含幺结合整数分次代数，分别满足半连通和标准性，并存在底层 k 代数同构。局部有限性在备注所讨论的扩展中撤去。",
+      "reviewer": "site-review-sZtxy-qnOG9352Wl1dMivXAtDzc1Ro1zmGJxMX39Lf0",
+      "scope": "以固定的论文第一版、录入原稿、登记及冻结快照核对题面、量词与归功。审核是 Lean 静态语义核对。开放状态按论文第一版记录。",
+      "source_statement": "Darius Dramburg 的 Isomorphisms of graded semiconnected algebras，arXiv:2609.03288v1（2026），DOI 10.48550/arXiv.2609.03288。§6 Remark 6.3(2) 的印刷页和 PDF 页均为第 10 页。§1 Definition 1.1 与 Theorem 1.2 均在印刷页及 PDF 第 1 页。README 第 5 行把备注中的开放扩展写成直接提问，第 9 行定位原文，第 13 行展开条件。 https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=1"
+    },
+    "dependencies": "冻结目标导入 Mathlib.RingTheory.GradedAlgebra.Basic 和 Mathlib.RingTheory.SimpleModule.Basic。陈述依赖内部直和分次、零次环的半单性及代数生成与同构。论文定理 1.2 提供局部有限的特例。",
+    "domains": "任意域上的两个含幺结合 k 代数，允许非交换。分次按整数索引。局部有限和具有无限维齐次分量的代数都在量词范围内。Lean 对域及两个载体使用三个独立的宇宙参数。",
+    "nonvacuity": "同取通常分次的 k[x] 时恒等映射是见证。对无限维 k 向量空间 V，k⊕V 按零次 k、一次 V 且 V²=0 分次，也满足假设并给出含无限维齐次分量的恒等同构例。",
+    "preparer": "site-publication-441994529edf732acd84b654e2fa06a49aa9791b",
+    "reviewer": "site-review-sZtxy-qnOG9352Wl1dMivXAtDzc1Ro1zmGJxMX39Lf0",
+    "source_sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5",
+    "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Darius Dramburg"
+    ],
+    "locator": "§6, Remark 6.3(2), printed p. 10 (PDF p. 10).",
+    "path": "README.md",
+    "prior_credit": "Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2.",
+    "revision": "441994529edf732acd84b654e2fa06a49aa9791b",
+    "sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5"
+  },
+  "source_digest": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5",
+  "sources": {
+    "README.md": {
+      "sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.GradedAlgebra.Basic\nimport Mathlib.RingTheory.SimpleModule.Basic\n\nopen DirectSum\n\nuniverse u v w\n\n/-- Dramburg's Remark 6.3(2), extending Theorem 1.2 beyond locally finite gradings. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type u) (A : Type v) (B : Type w)\n    [Field k] [Ring A] [Ring B] [Algebra k A] [Algebra k B]\n    (gA : ℤ → Submodule k A) (gB : ℤ → Submodule k B)\n    [GradedAlgebra gA] [GradedAlgebra gB],\n    (∀ i < 0, gA i = ⊥) →\n    (∀ i < 0, gB i = ⊥) →\n    IsSemisimpleRing (gA 0) →\n    IsSemisimpleRing (gB 0) →\n    Algebra.adjoin k ((gA 0 : Set A) ∪ (gA 1 : Set A)) = ⊤ →\n    Algebra.adjoin k ((gB 0 : Set B) ∪ (gB 1 : Set B)) = ⊤ →\n    Nonempty (A ≃ₐ[k] B) →\n    ∃ φ : A ≃ₐ[k] B, ∀ i : ℤ, Set.image (fun a : A => φ a) (gA i : Set A) = (gB i : Set B)\n",
+    "state": "preparing",
+    "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de"
+  },
+  "target_id": "proposition"
+}
