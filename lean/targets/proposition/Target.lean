@@ -1,3 +1,4 @@
+import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.RingTheory.GradedAlgebra.Basic
 import Mathlib.RingTheory.SimpleModule.Basic
 

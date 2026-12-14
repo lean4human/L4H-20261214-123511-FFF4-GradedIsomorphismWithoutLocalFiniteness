@@ -12,6 +12,20 @@ Darius Dramburg, Isomorphisms of graded semiconnected algebras, arXiv:2609.03288
 
 Semiconnectedness means that $A_i=B_i=0$ for every $i<0$ and $A_0$ and $B_0$ are semisimple rings. Standardness means that $A$ is generated as a $k$-algebra by $A_0\cup A_1$ and $B$ by $B_0\cup B_1$. Homogeneous components of nonnegative degree may be infinite dimensional over $k$.
 
+## Source attribution
+
+Authors: Darius Dramburg
+
+Location: §6, Remark 6.3(2), printed p. 10 (PDF p. 10).
+
+Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2.
+
+Previous manuscript commit: `441994529edf732acd84b654e2fa06a49aa9791b`
+
+## 中文题面
+
+设 $k$ 为域，$A=\bigoplus_{i\in\mathbb{Z}} A_i$ 和 $B=\bigoplus_{i\in\mathbb{Z}} B_i$ 是带有半连通标准分次的含幺结合 $k$-代数。若 $A$ 和 $B$ 的底层 $k$-代数同构，是否必存在一个 $k$-代数同构 $\phi\colon A\to B$，使每个 $i\in\mathbb{Z}$ 都满足 $\phi(A_i)=B_i$？
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
