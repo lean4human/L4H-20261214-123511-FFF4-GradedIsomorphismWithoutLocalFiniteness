@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-123511-FFF4-GradedIsomorphismWithoutLocalFiniteness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de",
+      "source": {
+        "revision": "441994529edf732acd84b654e2fa06a49aa9791b",
+        "path": "README.md",
+        "sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5",
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§6, Remark 6.3(2), printed p. 10 (PDF p. 10).",
+        "prior_credit": "Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k$ be a field and let $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ and $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ be unital associative $k$-algebras with semiconnected standard gradings. If $A$ and $B$ are isomorphic as $k$-algebras, must there exist a $k$-algebra isomorphism $\\phi\\colon A\\to B$ such that $\\phi(A_i)=B_i$ for every $i\\in\\mathbb{Z}$?",
+          "title": "Dramburg’s Remark 6.3(2) on graded isomorphisms without local finiteness",
+          "value": "A resolution would determine whether semiconnected standard gradings are determined up to graded isomorphism by the underlying algebra when homogeneous components can be infinite dimensional."
+        },
+        "zh": {
+          "statement": "设 $k$ 为域，$A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ 和 $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ 是带有半连通标准分次的含幺结合 $k$-代数。若 $A$ 和 $B$ 的底层 $k$-代数同构，是否必存在一个 $k$-代数同构 $\\phi\\colon A\\to B$，使每个 $i\\in\\mathbb{Z}$ 都满足 $\\phi(A_i)=B_i$？",
+          "title": "Dramburg 备注 6.3(2) 中去掉局部有限性的分次同构问题",
+          "value": "本题检验当齐次分量可为无限维时，底层代数能否仍在分次同构意义下确定其半连通标准分次。"
+        }
+      }
+    }
+  }
 }
