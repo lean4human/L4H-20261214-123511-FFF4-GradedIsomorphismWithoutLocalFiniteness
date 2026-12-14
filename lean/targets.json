@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "65f86defd344969e59f343602e00694920a781e4be0ad1182f50552a3af274ee",
-      "source": {
-        "revision": "3383399599c44b34231949e940f5a22674edc767",
-        "path": "README.md",
-        "sha256": "62d21a1ee51099f893b7e93d64e014920384700c22b179811c32057ce6e66a19",
-        "authors": [
-          "Darius Dramburg"
-        ],
-        "locator": "§6, Remark 6.3(2), printed p. 10 (PDF p. 10).",
-        "prior_credit": "Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2."
-      },
       "reading": {
         "en": {
           "statement": "Let $k$ be a field and let $A=\\bigoplus_{i\\in\\mathbb{Z}} A_i$ and $B=\\bigoplus_{i\\in\\mathbb{Z}} B_i$ be unital associative $k$-algebras with semiconnected standard gradings. If $A$ and $B$ are isomorphic as $k$-algebras, must there exist a $k$-algebra isomorphism $\\phi\\colon A\\to B$ such that $\\phi(A_i)=B_i$ for every $i\\in\\mathbb{Z}$?",
@@ -35,7 +23,43 @@
           "title": "Dramburg 备注 6.3(2) 中去掉局部有限性的分次同构问题",
           "value": "本题检验当齐次分量可为无限维时，底层代数能否仍在分次同构意义下确定其半连通标准分次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "负次分量为零，因此任一代数同构自动满足负次集合像条件。零次允许半单环，非负次分量可以是零、有限维或无限维。所有有限维分量的情形仍在量词范围内。",
+        "correspondence": {
+          "conclusion": "存在一个系数域上的代数同构，其对每一个整数次数的齐次分量的集合像等于同次目标分量。",
+          "correspondence": "Target 第 11–14 行绑定域、代数和内部分次，第 15–18 行展开半连通性，第 19–20 行展开标准性，第 21 行是底层同构的存在性，第 22 行先选取一个同构再量化所有整数次数。",
+          "definitions": "整数分次是与单位、乘法相容的内部直和分解。半连通要求分次非负，且零次子环半单。标准分次要求代数由零次和一次分量共同生成。局部有限指每个整数次数的齐次分量都有限维。",
+          "hypotheses": "对同一个任意系数域、其上任意两个含幺结合代数及其各自的整数分次量化。两边都要求非负、零次半单、由零次和一次生成，最后假设底层代数存在保同一系数域的同构。各分量维数任意。",
+          "reviewer": "site-review-Xisy7jz_i3ZVCmyvR-g7qan_LRJp76p_RyOJpVjM9UU",
+          "scope": "对修订 4 的冻结题面和目标作静态语义核对。开放性依据 arXiv v1 的提问记录，日期为 2026 年 9 月 3 日。受理结构依据本地 Daugherty 样例及配套回执。",
+          "source_statement": "原题由 Darius Dramburg 的 arXiv:2609.03288v1 第 6 节备注 6.3(2) 结合第 1 节定理 1.2 展开。两处印刷页与 PDF 页分别均为 10 和 1。冻结 README 第 5、27 行给出英语和中文问句。https://arxiv.org/pdf/2609.03288v1#page=10 https://arxiv.org/pdf/2609.03288v1#page=1"
+        },
+        "dependencies": "冻结目标导入 Mathlib 的 Adjoin.Basic、GradedAlgebra.Basic 和 SimpleModule.Basic。语义对应依赖有单位的乘法分次、代数生成及半单环定义。论文定理 1.2 解决两边均局部有限的范围，备注 6.3(2) 给出扩展问题的文献依据。",
+        "domains": "三个独立的类型宇宙分别承载任意域和两个结合含幺代数。两个整数分次由各自的线性子模族给出。可以在两个底层代数上分别选择分次，也可在同一个代数上选取两种分次。",
+        "evidence": {
+          "audit_sha256": "664595a40b7a96d51bfc2386f88be8a3f9a95870aa2eb4a1790afd46eb79cd91",
+          "owner_pull_request": 2,
+          "proposal_sha256": "1a37d063bf5fde6d9f919476bfcf3bdb7eeeb80c7eff361f6e63f31034b1acf7"
+        },
+        "nonvacuity": "取同一域上的两个普通次数分次的多项式代数，恒等同构满足结论。取 k 上的有理函数域扩张 k(t) 和通常次数分次的 k(t)[x]，零次为域，每个非负次分量在 k 上无限维。对该分次取两份相同副本也满足全部前提。",
+        "preparer": "site-publication-3383399599c44b34231949e940f5a22674edc767",
+        "reviewer": "site-review-Xisy7jz_i3ZVCmyvR-g7qan_LRJp76p_RyOJpVjM9UU",
+        "source_sha256": "62d21a1ee51099f893b7e93d64e014920384700c22b179811c32057ce6e66a19",
+        "target_digest": "65f86defd344969e59f343602e00694920a781e4be0ad1182f50552a3af274ee"
+      },
+      "source": {
+        "authors": [
+          "Darius Dramburg"
+        ],
+        "locator": "§6, Remark 6.3(2), printed p. 10 (PDF p. 10).",
+        "path": "README.md",
+        "prior_credit": "Darius Dramburg formulates the extension in Remark 6.3(2) and proves the locally finite case in Theorem 1.2.",
+        "revision": "3383399599c44b34231949e940f5a22674edc767",
+        "sha256": "62d21a1ee51099f893b7e93d64e014920384700c22b179811c32057ce6e66a19"
+      },
+      "state": "ready",
+      "target_digest": "65f86defd344969e59f343602e00694920a781e4be0ad1182f50552a3af274ee"
     }
   }
 }
