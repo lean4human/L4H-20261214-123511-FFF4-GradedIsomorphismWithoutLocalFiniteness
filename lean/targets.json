@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "04295cfd173b4849e341727dba64f3aa95e54e258c4af85c4c5555dfa7f649de",
+      "target_digest": "65f86defd344969e59f343602e00694920a781e4be0ad1182f50552a3af274ee",
       "source": {
-        "revision": "441994529edf732acd84b654e2fa06a49aa9791b",
+        "revision": "3383399599c44b34231949e940f5a22674edc767",
         "path": "README.md",
-        "sha256": "b9168309a03c42eb2c5664e1866f405a1a3db430b7da87dcedcdcf48b941f8c5",
+        "sha256": "62d21a1ee51099f893b7e93d64e014920384700c22b179811c32057ce6e66a19",
         "authors": [
           "Darius Dramburg"
         ],
